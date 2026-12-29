@@ -1,4 +1,14 @@
-﻿*.log
-*.env
+# Credentials (the template stays in the repo)
 secrets*
+!secrets.example.h
+*.env
 
+# Logs and temporary files
+*.log
+*.tmp
+
+# Unpacked TIA Portal project: commit the .zap archive instead
+plc-siemens/P1_Siemens/
+
+# CCW / Visual Studio user settings
+.vs/

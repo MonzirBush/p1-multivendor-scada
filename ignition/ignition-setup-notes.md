@@ -49,9 +49,28 @@ P1/
     Temperature   (P1_AnalogSignal)  SourcePath = [MQTT Engine]p1/esp32-01/telemetry/temperature
     Humidity      (P1_AnalogSignal)  SourcePath = [MQTT Engine]p1/esp32-01/telemetry/humidity
     Online        (Expression)       if({[MQTT Engine]p1/esp32-01/status} = "online", 1, 0)
-  Siemens/        (Step 7)
-  AllenBradley/   (Step 2)
+  Siemens/
+    Raw/          OPC tags on device P1_S7 (DB1, absolute addressing)
+    TankPressure, MotorCurrent, MotorTemp, AirDemand               (P1_AnalogSignal)
+  AllenBradley/
+    Raw/          OPC tags on device P1_AB (Micro800 global variables)
+    TankLevel, PumpFlow, PumpCurrent, DischargePressure            (P1_AnalogSignal)
 ```
+
+For both PLCs, each `P1_AnalogSignal` instance points at its raw tag, for example `SourcePath = [default]P1/Siemens/Raw/TankPressure`.
+
+**Siemens raw tag addresses (`[P1_S7]DB1,...`):**
+
+| Tag | Address | Tag | Address |
+|---|---|---|---|
+| `TankPressure` | `REAL0` | `StartCount` | `DI20` |
+| `MotorCurrent` | `REAL4` | `RunSeconds` | `DI24` |
+| `MotorTemp` | `REAL8` | `CompressorRunning` | `X44.0` |
+| `AirDemand` | `REAL12` | `CompressorTripped` | `X44.1` |
+| `RunHours` | `REAL16` | `OutletValveOpen` | `X44.2` |
+| | | `AutoMode` | `X44.3` |
+
+**Allen-Bradley raw tags (`[P1_AB]<name>`):** `TankLevel`, `PumpFlow`, `PumpCurrent`, `DischargePressure`, `PumpRunning`, `InletValveOpen`, `LowLevelTrip`, `AutoMode`, `StartCount`, `RunSeconds`.
 
 **UDT `P1_AnalogSignal`** (parameter `SourcePath`, String):
 
@@ -60,8 +79,9 @@ P1/
 | `Value` | Reference tag | Source Tag Path bound to `{SourcePath}`. History: `P1_SQL_Historian`, Periodic, 5000 ms |
 | `HighLimit` | Memory | Default 100, Value Persistence = Database |
 | `LowLimit` | Memory | Default 0, Value Persistence = Database |
+| `State` | Expression | 0 = normal, 1 = below `LowLimit`, 2 = above `HighLimit` |
 
-Reference tags let the same template be reused for Siemens and Allen-Bradley signals later: only `SourcePath` changes.
+Because `Value` is a reference tag, the ESP32, Siemens and Allen-Bradley signals all use this one template: only `SourcePath` changes.
 
 ## 5. Alarms
 
@@ -80,7 +100,7 @@ Setpoints are bound to sibling memory tags, so an operator changes alarm limits 
 - **Network:** the ESP32 only connects on 2.4 GHz Wi-Fi, and the PC's network profile must be **Private** or the firewall rule does not apply.
 - **Designer comm mode:** writing tag values from the Designer needs Project > Comm Read/Write.
 
-## 7. Verified (2026-11-11)
+## 7. Verified on the ESP32 signals (2026-11-11)
 
 | Test | Result |
 |---|---|
@@ -89,7 +109,3 @@ Setpoints are bound to sibling memory tags, so an operator changes alarm limits 
 | Journal | Active and cleared events written to `alarm_events` |
 | Persistence | `HighLimit` changed to 33 survived a Gateway restart |
 | Device offline | Unplugging the ESP32 set `Online` to 0 within ~25 s and raised `ESP32 Offline` (Critical). Replugging cleared it |
-
-## 8. Not yet built
-
-Perspective dashboard (Step 6), Allen-Bradley source (Step 2), Siemens source (Step 7), outage demo (Step 8).
