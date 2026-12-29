@@ -3,9 +3,521 @@
   "tagType": "Folder",
   "tags": [
     {
+      "name": "Siemens",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "MotorTemp",
+          "parameters": {
+            "SourcePath": {
+              "dataType": "String",
+              "value": "[default]P1/Siemens/Raw/MotorTemp"
+            }
+          },
+          "tagType": "UdtInstance",
+          "tags": [
+            {
+              "name": "State",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "LowLimit",
+              "tagType": "AtomicTag",
+              "value": 20.0
+            },
+            {
+              "name": "Value",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "HighLimit",
+              "tagType": "AtomicTag",
+              "value": 70.0
+            }
+          ],
+          "typeId": "P1_AnalogSignal"
+        },
+        {
+          "name": "MotorCurrent",
+          "parameters": {
+            "SourcePath": {
+              "dataType": "String",
+              "value": "[default]P1/Siemens/Raw/MotorCurrent"
+            }
+          },
+          "tagType": "UdtInstance",
+          "tags": [
+            {
+              "name": "State",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "HighLimit",
+              "tagType": "AtomicTag",
+              "value": 27.0
+            },
+            {
+              "name": "Value",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "LowLimit",
+              "tagType": "AtomicTag",
+              "value": -1.0
+            }
+          ],
+          "typeId": "P1_AnalogSignal"
+        },
+        {
+          "name": "Raw",
+          "tagType": "Folder",
+          "tags": [
+            {
+              "dataType": "Float4",
+              "name": "RunHours",
+              "opcItemPath": "[P1_S7]DB1,REAL16",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "AutoMode",
+              "opcItemPath": "[P1_S7]DB1,X44.3",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "CompressorRunning",
+              "opcItemPath": "[P1_S7]DB1,X44.0",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "OutletValveOpen",
+              "opcItemPath": "[P1_S7]DB1,X44.2",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Int4",
+              "name": "RunSeconds",
+              "opcItemPath": "[P1_S7]DB1,DI24",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Float4",
+              "name": "MotorTemp",
+              "opcItemPath": "[P1_S7]DB1,REAL8",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "CompressorTripped",
+              "opcItemPath": "[P1_S7]DB1,X44.1",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Float4",
+              "name": "TankPressure",
+              "opcItemPath": "[P1_S7]DB1,REAL0",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Float4",
+              "name": "MotorCurrent",
+              "opcItemPath": "[P1_S7]DB1,REAL4",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Float4",
+              "name": "AirDemand",
+              "opcItemPath": "[P1_S7]DB1,REAL12",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Int4",
+              "name": "StartCount",
+              "opcItemPath": "[P1_S7]DB1,DI20",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            }
+          ]
+        },
+        {
+          "name": "AirDemand",
+          "parameters": {
+            "SourcePath": {
+              "dataType": "String",
+              "value": "[default]P1/Siemens/Raw/AirDemand"
+            }
+          },
+          "tagType": "UdtInstance",
+          "tags": [
+            {
+              "name": "Value",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "HighLimit",
+              "tagType": "AtomicTag",
+              "value": 75.0
+            },
+            {
+              "name": "State",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "LowLimit",
+              "tagType": "AtomicTag",
+              "value": 15.0
+            }
+          ],
+          "typeId": "P1_AnalogSignal"
+        },
+        {
+          "name": "TankPressure",
+          "parameters": {
+            "SourcePath": {
+              "dataType": "String",
+              "value": "[default]P1/Siemens/Raw/TankPressure"
+            }
+          },
+          "tagType": "UdtInstance",
+          "tags": [
+            {
+              "name": "Value",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "HighLimit",
+              "tagType": "AtomicTag",
+              "value": 9.0
+            },
+            {
+              "name": "State",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "LowLimit",
+              "tagType": "AtomicTag",
+              "value": 5.0
+            }
+          ],
+          "typeId": "P1_AnalogSignal"
+        },
+        {
+          "alarms": [
+            {
+              "displayPath": "Siemens PLC offline",
+              "name": "PLCOffline",
+              "priority": "High",
+              "timeOnDelaySeconds": 3.0
+            }
+          ],
+          "expression": "if(isGood({[default]P1/Siemens/Raw/TankPressure}), 1, 0)",
+          "name": "Online",
+          "tagType": "AtomicTag",
+          "valueSource": "expr"
+        }
+      ]
+    },
+    {
+      "name": "AllenBradley",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "PumpFlow",
+          "parameters": {
+            "SourcePath": {
+              "dataType": "String",
+              "value": "[default]P1/AllenBradley/Raw/PumpFlow"
+            }
+          },
+          "tagType": "UdtInstance",
+          "tags": [
+            {
+              "name": "State",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "LowLimit",
+              "tagType": "AtomicTag",
+              "value": -1.0
+            },
+            {
+              "name": "Value",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "HighLimit",
+              "tagType": "AtomicTag",
+              "value": 140.0
+            }
+          ],
+          "typeId": "P1_AnalogSignal"
+        },
+        {
+          "name": "Health",
+          "tagType": "Folder",
+          "tags": [
+            {
+              "alarms": [
+                {
+                  "label": "Pump running, no flow",
+                  "name": "PumpFlow",
+                  "priority": "High",
+                  "setpointA": 1.0,
+                  "timeOnDelaySeconds": 10.0
+                }
+              ],
+              "dataType": "Boolean",
+              "expression": "{[default]P1/AllenBradley/Raw/PumpRunning}  && {[default]P1/AllenBradley/PumpFlow/Value} < 5",
+              "name": "NoFlow",
+              "tagType": "AtomicTag",
+              "valueSource": "expr"
+            }
+          ]
+        },
+        {
+          "name": "DischargePressure",
+          "parameters": {
+            "SourcePath": {
+              "dataType": "String",
+              "value": "[default]P1/AllenBradley/Raw/DischargePressure"
+            }
+          },
+          "tagType": "UdtInstance",
+          "tags": [
+            {
+              "name": "Value",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "HighLimit",
+              "tagType": "AtomicTag",
+              "value": 5.5
+            },
+            {
+              "name": "State",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "LowLimit",
+              "tagType": "AtomicTag",
+              "value": -1.0
+            }
+          ],
+          "typeId": "P1_AnalogSignal"
+        },
+        {
+          "name": "PumpCurrent",
+          "parameters": {
+            "SourcePath": {
+              "dataType": "String",
+              "value": "[default]P1/AllenBradley/Raw/PumpCurrent"
+            }
+          },
+          "tagType": "UdtInstance",
+          "tags": [
+            {
+              "name": "Value",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "LowLimit",
+              "tagType": "AtomicTag",
+              "value": -1.0
+            },
+            {
+              "name": "State",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "HighLimit",
+              "tagType": "AtomicTag",
+              "value": 12.0
+            }
+          ],
+          "typeId": "P1_AnalogSignal"
+        },
+        {
+          "name": "Raw",
+          "tagType": "Folder",
+          "tags": [
+            {
+              "dataType": "Float4",
+              "name": "PumpCurrent",
+              "opcItemPath": "[P1_AB]PumpCurrent",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "InletValveOpen",
+              "opcItemPath": "[P1_AB]InletValveOpen",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Float4",
+              "name": "DischargePressure",
+              "opcItemPath": "[P1_AB]DischargePressure",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "alarms": [
+                {
+                  "label": "Pump Tripped",
+                  "name": "PumpTripped",
+                  "priority": "Critical",
+                  "setpointA": 1.0,
+                  "timeOnDelaySeconds": 1.0
+                }
+              ],
+              "dataType": "Boolean",
+              "name": "LowLevelTrip",
+              "opcItemPath": "[P1_AB]LowLevelTrip",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Float4",
+              "name": "PumpFlow",
+              "opcItemPath": "[P1_AB]PumpFlow",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Int4",
+              "name": "RunSeconds",
+              "opcItemPath": "[P1_AB]RunSeconds",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Int4",
+              "name": "StartCount",
+              "opcItemPath": "[P1_AB]StartCount",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Float4",
+              "name": "TankLevel",
+              "opcItemPath": "[P1_AB]TankLevel",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "AutoMode",
+              "opcItemPath": "[P1_AB]AutoMode",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "PumpRunning",
+              "opcItemPath": "[P1_AB]PumpRunning",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            }
+          ]
+        },
+        {
+          "alarms": [
+            {
+              "displayPath": "AB PLC offline",
+              "name": "PLCOffline",
+              "priority": "High",
+              "timeOnDelaySeconds": 3.0
+            }
+          ],
+          "dataType": "Int4",
+          "expression": "if(isGood({[default]P1/AllenBradley/Raw/TankLevel}), 1, 0)",
+          "name": "Online",
+          "tagType": "AtomicTag",
+          "valueSource": "expr"
+        },
+        {
+          "name": "TankLevel",
+          "parameters": {
+            "SourcePath": {
+              "dataType": "String",
+              "value": "[default]P1/AllenBradley/Raw/TankLevel"
+            }
+          },
+          "tagType": "UdtInstance",
+          "tags": [
+            {
+              "name": "LowLimit",
+              "tagType": "AtomicTag",
+              "value": 35.0
+            },
+            {
+              "name": "State",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "HighLimit",
+              "tagType": "AtomicTag",
+              "value": 65.0
+            },
+            {
+              "name": "Value",
+              "tagType": "AtomicTag"
+            }
+          ],
+          "typeId": "P1_AnalogSignal"
+        }
+      ]
+    },
+    {
       "name": "ESP32",
       "tagType": "Folder",
       "tags": [
+        {
+          "alarms": [
+            {
+              "name": "ESP32 Offline",
+              "priority": "Critical"
+            }
+          ],
+          "expression": "if({[MQTT Engine]p1/esp32-01/status} = \"online\", 1, 0)",
+          "name": "Online",
+          "tagType": "AtomicTag",
+          "valueSource": "expr"
+        },
         {
           "name": "Temperature",
           "parameters": {
@@ -38,16 +550,33 @@
           "typeId": "P1_AnalogSignal"
         },
         {
-          "alarms": [
+          "name": "Health",
+          "tagType": "Folder",
+          "tags": [
             {
-              "name": "ESP32 Offline",
-              "priority": "Critical"
+              "alarms": [
+                {
+                  "name": "MariaDB Lost",
+                  "priority": "Critical",
+                  "setpointA": 5.0
+                },
+                {
+                  "name": "Mosquitto Broker Lost",
+                  "priority": "Critical",
+                  "setpointA": 3.0
+                },
+                {
+                  "name": "MQTT Engine No Data",
+                  "priority": "Critical",
+                  "setpointA": 4.0
+                }
+              ],
+              "expression": "if(!({[default]P1/ESP32/Temperature/Value} > -40 && {[default]P1/ESP32/Temperature/Value} < 80), 1,\r\nif({[default]P1/ESP32/Online} != 1, 2,\r\nif(!{[MQTT Engine]Engine Info/MQTT Clients/Default Set/Chariot SCADA/Online}, 3,\r\nif(secondsBetween({[MQTT Engine]p1/esp32-01/telemetry/temperature.timestamp}, now(1000)) >= 30, 4,\r\nif(!{[System]Gateway/Database/P1_MariaDB/Available}, 5, 6)))))",
+              "name": "FirstFail",
+              "tagType": "AtomicTag",
+              "valueSource": "expr"
             }
-          ],
-          "expression": "if({[MQTT Engine]p1/esp32-01/status} \u003d \"online\", 1, 0)",
-          "name": "Online",
-          "tagType": "AtomicTag",
-          "valueSource": "expr"
+          ]
         },
         {
           "name": "Humidity",

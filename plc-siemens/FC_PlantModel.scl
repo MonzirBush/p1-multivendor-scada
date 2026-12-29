@@ -1,0 +1,52 @@
+// FC_PlantModel (SCL)
+// Simulated compressor, air receiver and motor. Called every 100 ms by the cyclic interrupt OB.
+// Extracted from P1_Siemens.zap21 so it can be read without TIA Portal. Body only, no block header.
+
+// Air demand: triangle wave 20..80 %, about a 10 minute cycle
+IF "DB_P1".DemandRising THEN
+    "DB_P1".AirDemand := "DB_P1".AirDemand + 0.02;
+    IF "DB_P1".AirDemand >= 80.0 THEN
+        "DB_P1".AirDemand := 80.0;
+        "DB_P1".DemandRising := FALSE;
+    END_IF;
+ELSE
+    "DB_P1".AirDemand := "DB_P1".AirDemand - 0.02;
+    IF "DB_P1".AirDemand <= 20.0 THEN
+        "DB_P1".AirDemand := 20.0;
+        "DB_P1".DemandRising := TRUE;
+    END_IF;
+END_IF;
+
+// Tank pressure: compressor fills, open outlet valve drains
+IF "DB_P1".CompressorRunning THEN
+    "DB_P1".TankPressure := "DB_P1".TankPressure + 0.012;
+END_IF;
+IF "DB_P1".OutletValveOpen THEN
+    "DB_P1".TankPressure := "DB_P1".TankPressure - "DB_P1".AirDemand * 0.0001;
+END_IF;
+IF "DB_P1".TankPressure > 10.0 THEN
+    "DB_P1".TankPressure := 10.0;
+END_IF;
+IF "DB_P1".TankPressure < 0.0 THEN
+    "DB_P1".TankPressure := 0.0;
+END_IF;
+
+// Motor current: follows load while running, decays to zero when off
+IF "DB_P1".CompressorRunning THEN
+    "DB_P1".MotorCurrent := "DB_P1".MotorCurrent + (10.0 + 2.0 * "DB_P1".TankPressure - "DB_P1".MotorCurrent) * 0.2;
+ELSE
+    "DB_P1".MotorCurrent := "DB_P1".MotorCurrent * 0.8;
+    IF "DB_P1".MotorCurrent < 0.1 THEN
+        "DB_P1".MotorCurrent := 0.0;
+    END_IF;
+END_IF;
+
+// Motor temperature: heats toward a load-dependent value, cools toward 30 C
+IF "DB_P1".CompressorRunning THEN
+    "DB_P1".MotorTemp := "DB_P1".MotorTemp + (30.0 + 2.6 * "DB_P1".MotorCurrent - "DB_P1".MotorTemp) * 0.002;
+ELSE
+    "DB_P1".MotorTemp := "DB_P1".MotorTemp + (30.0 - "DB_P1".MotorTemp) * 0.002;
+END_IF;
+
+// Run hours from the seconds counter
+"DB_P1".RunHours := DINT_TO_REAL("DB_P1".RunSeconds) / 3600.0;

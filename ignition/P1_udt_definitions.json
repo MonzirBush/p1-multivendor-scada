@@ -9,6 +9,12 @@
   "tagType": "UdtType",
   "tags": [
     {
+      "expression": "if({[.]Value} \u003e {[.]HighLimit}, 2, if({[.]Value} \u003c {[.]LowLimit}, 1, 0))",
+      "name": "State",
+      "tagType": "AtomicTag",
+      "valueSource": "expr"
+    },
+    {
       "dataType": "Float8",
       "name": "LowLimit",
       "tagType": "AtomicTag",
@@ -50,23 +56,19 @@
       "dataType": "Float4",
       "historicalDeadbandMode": "Off",
       "historyEnabled": true,
+      "historyMaxAge": 10,
+      "historyMaxAgeUnits": "MIN",
       "historyProvider": "P1_SQL_Historian",
       "historySampleRate": 5000,
       "historySampleRateUnits": "MS",
       "name": "Value",
-      "sampleMode": "Periodic",
+      "sampleMode": "OnChange",
       "sourceTagPath": {
         "bindType": "parameter",
         "binding": "{SourcePath}"
       },
       "tagType": "AtomicTag",
       "valueSource": "reference"
-    },
-    {
-      "expression": "if({[.]Value} \u003e {[.]HighLimit}, 2, if({[.]Value} \u003c {[.]LowLimit}, 1, 0))",
-      "name": "State",
-      "tagType": "AtomicTag",
-      "valueSource": "expr"
     }
   ],
   "typeId": ""

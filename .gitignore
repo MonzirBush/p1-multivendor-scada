@@ -12,3 +12,6 @@ plc-siemens/P1_Siemens/
 
 # CCW / Visual Studio user settings
 .vs/
+
+# Windows folder settings
+desktop.ini

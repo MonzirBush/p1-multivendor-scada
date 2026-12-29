@@ -1,6 +1,6 @@
 # Ignition setup notes
 
-Gateway-side configuration that is **not** captured by the tag and UDT exports in `ignition/`. Use this to rebuild the Gateway from scratch. No passwords are stored here.
+Gateway-side configuration that is **not** captured by the project, tag and UDT exports in `ignition/`. Use this to rebuild the Gateway from scratch. No passwords are stored here.
 
 Environment: Ignition Maker Edition 8.3.10, MariaDB 11.8.9, Mosquitto 2.x, Windows 11.
 
@@ -51,12 +51,16 @@ P1/
     Temperature   (P1_AnalogSignal)  SourcePath = [MQTT Engine]p1/esp32-01/telemetry/temperature
     Humidity      (P1_AnalogSignal)  SourcePath = [MQTT Engine]p1/esp32-01/telemetry/humidity
     Online        (Expression)       if({[MQTT Engine]p1/esp32-01/status} = "online", 1, 0)
+    Health/FirstFail (Expression)    first broken link in the data path, 1 to 5 (6 = all healthy)
   Siemens/
     Raw/          OPC tags on device P1_S7 (DB1, absolute addressing)
     TankPressure, MotorCurrent, MotorTemp, AirDemand               (P1_AnalogSignal)
+    Online        (Expression)       if(isGood({[default]P1/Siemens/Raw/TankPressure}), 1, 0)
   AllenBradley/
     Raw/          OPC tags on device P1_AB (Micro800 global variables)
     TankLevel, PumpFlow, PumpCurrent, DischargePressure            (P1_AnalogSignal)
+    Online        (Expression)       if(isGood({[default]P1/AllenBradley/Raw/TankLevel}), 1, 0)
+    Health/NoFlow (Expression)       pump running and flow below 5 L/min
 ```
 
 For both PLCs, each `P1_AnalogSignal` instance points at its raw tag, for example `SourcePath = [default]P1/Siemens/Raw/TankPressure`.
@@ -78,7 +82,7 @@ For both PLCs, each `P1_AnalogSignal` instance points at its raw tag, for exampl
 
 | Member | Type | Notes |
 |---|---|---|
-| `Value` | Reference tag | Source Tag Path bound to `{SourcePath}`. History: `P1_SQL_Historian`, Periodic, 5000 ms |
+| `Value` | Reference tag | Source Tag Path bound to `{SourcePath}`. History: `P1_SQL_Historian`, on change, with at least one row every 10 minutes |
 | `HighLimit` | Memory | Default 100, Value Persistence = Database |
 | `LowLimit` | Memory | Default 0, Value Persistence = Database |
 | `State` | Expression | 0 = normal, 1 = below `LowLimit`, 2 = above `HighLimit` |
@@ -87,13 +91,30 @@ Because `Value` is a reference tag, the ESP32, Siemens and Allen-Bradley signals
 
 ## 5. Alarms
 
-| Alarm | On | Mode | Setpoint | Priority | Deadband |
-|---|---|---|---|---|---|
-| `High` | `Value` (UDT) | Above Setpoint | `{[.]HighLimit}` | High | 0.5 |
-| `Low` | `Value` (UDT) | Below Setpoint | `{[.]LowLimit}` | Medium | 0.5 |
-| `ESP32 Offline` | `ESP32/Online` | Equal | 0 | Critical | none |
+| Alarm | On | Active when | Priority | Delay |
+|---|---|---|---|---|
+| `High` | `Value` (every analog signal) | above `{[.]HighLimit}`, deadband 0.5 | High | none |
+| `Low` | `Value` (every analog signal) | below `{[.]LowLimit}`, deadband 0.5 | Medium | none |
+| `PLCOffline` | `Siemens/Online` | = 0 | High | 3 s |
+| `PLCOffline` | `AllenBradley/Online` | = 0 | High | 3 s |
+| `PumpTripped` | `AllenBradley/Raw/LowLevelTrip` | = 1 | Critical | 1 s |
+| `PumpFlow` (pump running, no flow) | `AllenBradley/Health/NoFlow` | = 1 | High | 10 s |
+| `ESP32 Offline` | `ESP32/Online` | = 0 | Critical | none |
+| `Mosquitto Broker Lost` | `ESP32/Health/FirstFail` | = 3 | Critical | none |
+| `MQTT Engine No Data` | `ESP32/Health/FirstFail` | = 4 | Critical | none |
+| `MariaDB Lost` | `ESP32/Health/FirstFail` | = 5 | Critical | none |
 
-Setpoints are bound to sibling memory tags, so an operator changes alarm limits by writing to `HighLimit` / `LowLimit` with no edit to the alarm itself. Instance values: Temperature 32 / 20, Humidity 85 / 30.
+High and low setpoints are bound to sibling memory tags, so an operator changes alarm limits by writing to `HighLimit` / `LowLimit` with no edit to the alarm itself.
+
+| Signal | Low / High | Signal | Low / High |
+|---|---|---|---|
+| Siemens `TankPressure` | 5 / 9 bar | AB `TankLevel` | 35 / 65 % |
+| Siemens `MotorCurrent` | -1 / 27 A | AB `PumpFlow` | -1 / 140 L/min |
+| Siemens `MotorTemp` | 20 / 70 °C | AB `PumpCurrent` | -1 / 12 A |
+| Siemens `AirDemand` | 15 / 75 % | AB `DischargePressure` | -1 / 5.5 bar |
+| ESP32 `Temperature` | 20 / 32 °C | ESP32 `Humidity` | 30 / 85 % |
+
+A low limit of -1 switches the Low alarm off for signals that are normally 0 when the machine is stopped.
 
 ## 6. Design notes and quirks
 
@@ -106,8 +127,20 @@ Setpoints are bound to sibling memory tags, so an operator changes alarm limits 
 
 | Test | Result |
 |---|---|
-| History rows | New row every 5 s per signal in `sqlt_data_1_2026_11`, quality Good |
+| History rows | New row every 5 s per signal (sampling was periodic at the time) in `sqlt_data_1_2026_11`, quality Good |
 | Limit-driven alarms | Lowering `HighLimit` below the reading raised the High alarm. Moving `LowLimit` above it raised the Low alarm. Both cleared when the limits were restored |
 | Journal | Active and cleared events written to `alarm_events` |
 | Persistence | `HighLimit` changed to 33 survived a Gateway restart |
 | Device offline | Unplugging the ESP32 set `Online` to 0 within ~25 s and raised `ESP32 Offline` (Critical). Replugging cleared it |
+
+## 8. Perspective project
+
+`P1_SCADA.zip` holds the dashboards. Import it with **Platform > System > Projects > Import Project**, after importing the UDT definition and then the tags.
+
+| Page | View |
+|---|---|
+| `/` and `/siemens` | `Pages/Dashboard_Siemens` |
+| `/allenbradley` | `Pages/Dashboard_AB` |
+| `/esp32` | `Pages/Dashboard_ESP32` |
+| `/history` | `Pages/History_All` |
+| `/alarms` | `Pages/Alarms` |
