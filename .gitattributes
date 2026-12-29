@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Archives are binary
+*.zap21 binary
+*.zip binary
+
+# Structured Text: stop GitHub from reporting it as Smalltalk
+*.st linguist-detectable=false

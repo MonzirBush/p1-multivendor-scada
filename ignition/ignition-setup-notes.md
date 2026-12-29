@@ -13,6 +13,8 @@ Environment: Ignition Maker Edition 8.3.10, MariaDB 11.8.9, Mosquitto 2.x, Windo
 | Connect URL | `jdbc:mariadb://localhost:3307/p1_scada` |
 | Database / user | `p1_scada` / `ignition` (privileges on `p1_scada` only) |
 
+The database and its user are created by [`database/create_database.sql`](../database/create_database.sql).
+
 MariaDB listens on **3307**, not the default 3306, because 3306 was already taken on this PC.
 
 ## 2. History and alarm storage
