@@ -1,5 +1,5 @@
 // FC_PlantModel (SCL)
-// Simulated compressor, air receiver and motor. Called every 100 ms by the cyclic interrupt OB.
+// Simulated compressor, air receiver and motor. Called every 100 ms by the cyclic interrupt OB Main_100ms.
 // Extracted from P1_Siemens.zap21 so it can be read without TIA Portal. Body only, no block header.
 
 // Air demand: triangle wave 20..80 %, about a 10 minute cycle

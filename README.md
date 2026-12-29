@@ -61,7 +61,7 @@ A screen full of old values that still look healthy is worse than a blank one. E
 | **The database stops** | The Database tile turns red, with a critical alarm. New readings are held and written when it returns |
 | **The pump runs without flow** | An alarm after 10 seconds |
 
-**No data lost.** In the outage test, MariaDB was stopped while signals were still arriving. Once it restarted, the waiting queue emptied to zero, with no dropped or quarantined records.
+**No data lost.** In the outage test, MariaDB was stopped while signals were still arriving. The waiting queue grew to 10 data points, then returned to zero after the restart, with none dropped or quarantined.
 
 ![Siemens dashboard with the PLC offline: values blanked, equipment greyed out and an active alarm](media/siemens-offline.png)
 

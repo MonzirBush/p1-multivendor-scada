@@ -6,7 +6,7 @@ A compressor fills an air receiver and plant demand drains it. The control logic
 
 | Block | Language | Job |
 |---|---|---|
-| `Cyclic interrupt` (OB) | Ladder | Calls `FC_ControlLogic`, then `FC_PlantModel`, every 100 ms |
+| `Main_100ms` (cyclic interrupt OB) | Ladder | Calls `FC_ControlLogic`, then `FC_PlantModel`, every 100 ms |
 | `FC_ControlLogic` | Ladder | Start and stop, minimum run and rest times, thermal trip, outlet valve, counters |
 | `FC_PlantModel` | SCL | Simulates air demand, tank pressure, motor current and motor temperature. Source: [`FC_PlantModel.scl`](FC_PlantModel.scl) |
 | `DB_P1` (DB1) | Data block | Every signal Ignition reads, at fixed addresses |
