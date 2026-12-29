@@ -58,8 +58,10 @@ A screen full of old values that still look healthy is worse than a blank one. E
 |---|---|
 | **A PLC goes offline** | Red status, "No data" on every signal and an alarm after 3 seconds |
 | **The ESP32 loses power** | A critical alarm, triggered by the broker through MQTT Last Will |
-| **The database stops** | The Database tile turns red, with a critical alarm |
+| **The database stops** | The Database tile turns red, with a critical alarm. New readings are held and written when it returns |
 | **The pump runs without flow** | An alarm after 10 seconds |
+
+**No data lost.** In the outage test, MariaDB was stopped while signals were still arriving. Once it restarted, the waiting queue emptied to zero, with no dropped or quarantined records.
 
 ![Siemens dashboard with the PLC offline: values blanked, equipment greyed out and an active alarm](media/siemens-offline.png)
 
