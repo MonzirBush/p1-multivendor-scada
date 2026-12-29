@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Architecture: Siemens, Allen-Bradley and ESP32 data flow into one Ignition gateway, which stores history in MariaDB and serves the browser dashboards">
+<rect width="1200" height="560" rx="10" fill="#f4f6f8"/>
+<text x="40" y="44" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#5b6b7a" text-anchor="start">FIELD</text>
+<text x="530" y="44" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#5b6b7a" text-anchor="start">GATEWAY</text>
+<text x="960" y="44" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#5b6b7a" text-anchor="start">STORAGE AND SCREENS</text>
+<path d="M300,125 H518" fill="none" stroke="#3d4a57" stroke-width="9" stroke-linejoin="round"/><path d="M300,125 H518" fill="none" stroke="#2f8bd8" stroke-width="5" stroke-linejoin="round"/>
+<path d="M516,115 L530,125 L516,135 Z" fill="#3d4a57"/>
+<path d="M300,280 H518" fill="none" stroke="#3d4a57" stroke-width="9" stroke-linejoin="round"/><path d="M300,280 H518" fill="none" stroke="#2f8bd8" stroke-width="5" stroke-linejoin="round"/>
+<path d="M516,270 L530,280 L516,290 Z" fill="#3d4a57"/>
+<path d="M300,440 H350" fill="none" stroke="#3d4a57" stroke-width="9" stroke-linejoin="round"/><path d="M300,440 H350" fill="none" stroke="#2f8bd8" stroke-width="5" stroke-linejoin="round"/>
+<path d="M462,440 H518" fill="none" stroke="#3d4a57" stroke-width="9" stroke-linejoin="round"/><path d="M462,440 H518" fill="none" stroke="#2f8bd8" stroke-width="5" stroke-linejoin="round"/>
+<path d="M350,430 L364,440 L350,450 Z" fill="#3d4a57"/>
+<path d="M516,430 L530,440 L516,450 Z" fill="#3d4a57"/>
+<path d="M850,170 H948" fill="none" stroke="#3d4a57" stroke-width="9" stroke-linejoin="round"/><path d="M850,170 H948" fill="none" stroke="#2f8bd8" stroke-width="5" stroke-linejoin="round"/>
+<path d="M946,160 L960,170 L946,180 Z" fill="#3d4a57"/>
+<path d="M850,390 H948" fill="none" stroke="#3d4a57" stroke-width="9" stroke-linejoin="round"/><path d="M850,390 H948" fill="none" stroke="#2f8bd8" stroke-width="5" stroke-linejoin="round"/>
+<path d="M946,380 L960,390 L946,400 Z" fill="#3d4a57"/>
+<text x="415" y="108" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b2733" text-anchor="middle">S7 protocol</text>
+<text x="415" y="263" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b2733" text-anchor="middle">EtherNet/IP</text>
+<text x="330" y="420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b2733" text-anchor="middle">MQTT</text>
+<text x="494" y="420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b2733" text-anchor="middle">MQTT</text>
+<text x="905" y="152" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b2733" text-anchor="middle">SQL</text>
+<text x="905" y="372" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b2733" text-anchor="middle">HTTP</text>
+<rect x="40" y="65" width="260" height="120" rx="6" fill="#fff" stroke="#9aa7b3" stroke-width="1.5"/>
+<rect x="40" y="65" width="6" height="120" rx="3" fill="#1f77b4"/>
+<text x="62" y="103" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733" text-anchor="start">Siemens S7-1500</text>
+<text x="62" y="131" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1b2733" text-anchor="start">Compressed-air station</text>
+<text x="62" y="159" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7a" text-anchor="start">Simulated in PLCSIM Advanced</text>
+<rect x="40" y="220" width="260" height="120" rx="6" fill="#fff" stroke="#9aa7b3" stroke-width="1.5"/>
+<rect x="40" y="220" width="6" height="120" rx="3" fill="#1f77b4"/>
+<text x="62" y="258" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733" text-anchor="start">Allen-Bradley Micro850</text>
+<text x="62" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1b2733" text-anchor="start">Pump and tank station</text>
+<text x="62" y="314" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7a" text-anchor="start">Simulated in CCW</text>
+<rect x="40" y="380" width="260" height="120" rx="6" fill="#fff" stroke="#9aa7b3" stroke-width="1.5"/>
+<rect x="40" y="380" width="6" height="120" rx="3" fill="#2e9e4f"/>
+<text x="62" y="418" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733" text-anchor="start">ESP32 + DHT22</text>
+<text x="62" y="446" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1b2733" text-anchor="start">Room temperature and humidity</text>
+<text x="62" y="474" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#2e7d43" text-anchor="start">Real hardware over Wi-Fi</text>
+<rect x="364" y="412" width="98" height="56" rx="6" fill="#fff" stroke="#9aa7b3" stroke-width="1.5"/>
+<text x="413" y="436" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2733" text-anchor="middle">Mosquitto</text>
+<text x="413" y="455" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6b7a" text-anchor="middle">broker</text>
+<rect x="530" y="65" width="320" height="435" rx="6" fill="#fff" stroke="#1f77b4" stroke-width="2.5"/>
+<text x="690" y="100" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2733" text-anchor="middle">Ignition 8.3</text>
+<rect x="552" y="122" width="276" height="76" rx="6" fill="#eef4fa" stroke="#c5d5e4" stroke-width="1"/>
+<text x="690" y="155" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1b2733" text-anchor="middle">Device drivers + MQTT Engine</text>
+<text x="690" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7a" text-anchor="middle">brings every source in as tags</text>
+<rect x="552" y="215" width="276" height="76" rx="6" fill="#eef4fa" stroke="#c5d5e4" stroke-width="1"/>
+<text x="690" y="248" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1b2733" text-anchor="middle">One signal template (UDT)</text>
+<text x="690" y="271" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7a" text-anchor="middle">value, limits, state, history, alarms</text>
+<rect x="552" y="308" width="276" height="76" rx="6" fill="#eef4fa" stroke="#c5d5e4" stroke-width="1"/>
+<text x="690" y="341" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1b2733" text-anchor="middle">Alarm engine and journal</text>
+<text x="690" y="364" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7a" text-anchor="middle">limits, trips and lost connections</text>
+<rect x="552" y="401" width="276" height="76" rx="6" fill="#eef4fa" stroke="#c5d5e4" stroke-width="1"/>
+<text x="690" y="434" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1b2733" text-anchor="middle">Perspective</text>
+<text x="690" y="457" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7a" text-anchor="middle">live dashboards, no install</text>
+<rect x="960" y="110" width="200" height="120" rx="6" fill="#fff" stroke="#9aa7b3" stroke-width="1.5"/>
+<text x="1060" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733" text-anchor="middle">MariaDB</text>
+<text x="1060" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1b2733" text-anchor="middle">Signal history</text>
+<text x="1060" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1b2733" text-anchor="middle">Alarm journal</text>
+<rect x="960" y="320" width="200" height="140" rx="6" fill="#fff" stroke="#9aa7b3" stroke-width="1.5"/>
+<text x="1060" y="358" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2733" text-anchor="middle">Web browser</text>
+<text x="1060" y="386" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1b2733" text-anchor="middle">3 system dashboards</text>
+<text x="1060" y="410" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1b2733" text-anchor="middle">History + Excel export</text>
+<text x="1060" y="434" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1b2733" text-anchor="middle">Alarms</text>
+<text x="40" y="536" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7a" text-anchor="start">Signals travel left to right. Operators can only change alarm limits, inside Ignition. The PLCs keep full control of the process.</text>
+</svg>
