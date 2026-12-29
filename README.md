@@ -10,13 +10,11 @@
 ![ESP32 over MQTT](https://img.shields.io/badge/ESP32-MQTT-444444?style=flat-square)
 ![MariaDB](https://img.shields.io/badge/MariaDB-11.8-003545?style=flat-square)
 
-[Problem](#the-problem) · [Solution](#the-solution) · [Dashboards](#dashboards) · [Failure handling](#failure-handling) · [Challenges](#challenges) · [Run it](#run-it)
+[Demo video](https://youtu.be/UQNO1ifU8FU) · [Problem](#the-problem) · [Solution](#the-solution) · [Dashboards](#dashboards) · [Failure handling](#failure-handling) · [Challenges](#challenges) · [Run it](#run-it)
 
 </div>
 
-![Siemens dashboard: a live process diagram of the compressed-air station with alarms, limits and a trend](media/dashboard-siemens.png)
-
-<!-- Demo video: paste the link here, for example [Watch the demo](https://...) -->
+[![Watch the 3-minute demo on YouTube](media/demo-video.jpg)](https://youtu.be/UQNO1ifU8FU)
 
 ## The problem
 
@@ -41,6 +39,8 @@ This project brings three different systems into a single Ignition gateway and p
 The PLCs run their own control logic. From the dashboards, operators can view data and change alarm limits, but cannot operate the equipment.
 
 ## Dashboards
+
+![Siemens dashboard: a live process diagram of the compressed-air station with alarms, limits and a trend](media/dashboard-siemens.png)
 
 | Allen-Bradley pump station | ESP32 data path |
 |---|---|
